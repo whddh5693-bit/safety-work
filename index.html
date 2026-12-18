@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정비1팀 안전작업 자료</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f5f9;
+  padding: 15px;
+}
+h2 { text-align: center; }
+button {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  margin: 10px 0;
+  background: #174a80;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+}
+#viewer { display: none; }
+#viewer img { width: 100%; }
+</style>
+</head>
+<body>
+
+<h2>정비1팀 안전작업 자료</h2>
+
+<div id="menu">
+  <button onclick="openImage('01.jpg')">01. 안전보호구</button>
+  <button onclick="openImage('02.jpg')">02. ILS 1</button>
+  <button onclick="openImage('03.jpg')">03. ILS 2</button>
+  <button onclick="openImage('04.jpg')">04. 밀폐공간</button>
+</div>
+
+<div id="viewer">
+  <button onclick="goBack()">← 목록으로 돌아가기</button>
+  <img id="image" alt="안전작업 자료">
+</div>
+
+<script>
+function openImage(file) {
+  document.getElementById("menu").style.display = "none";
+  document.getElementById("viewer").style.display = "block";
+  document.getElementById("image").src = file;
+}
+function goBack() {
+  document.getElementById("viewer").style.display = "none";
+  document.getElementById("menu").style.display = "block";
+}
+</script>
+
+</body>
+</html>
