@@ -26,7 +26,12 @@ h2 {
   line-height: 1.5;
 }
 
-/* 3열 버튼 배치 */
+/* hidden 속성이 있는 요소는 무조건 숨김 */
+[hidden] {
+  display: none !important;
+}
+
+/* 작업 목록 3열 */
 #menu {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -36,7 +41,6 @@ h2 {
 
 /* 작업 버튼 */
 #menu button {
-  display: block;
   width: 100%;
   min-width: 0;
   min-height: 65px;
@@ -59,10 +63,10 @@ h2 {
 
 /* 이미지 보기 화면 */
 #viewer {
-  display: none;
   text-align: center;
 }
 
+/* 돌아가기 버튼 */
 #viewer button {
   display: block;
   width: 100%;
@@ -76,9 +80,11 @@ h2 {
   cursor: pointer;
 }
 
+/* 이미지 */
 #viewer img {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
   margin: auto;
 }
@@ -102,6 +108,7 @@ h2 {
 
 <h2>정비1팀 작업표준 안전사항 모듈 리스트</h2>
 
+<!-- 작업 목록 -->
 <div id="menu">
 
   <button onclick="openImage('(01)안전보호구.png')">01. 안전보호구</button>
@@ -140,23 +147,34 @@ h2 {
 
 </div>
 
-<div id="viewer">
+<!-- 이미지 보기 -->
+<div id="viewer" hidden>
   <button onclick="goBack()">← 목록으로 돌아가기</button>
   <img id="image" alt="안전작업 자료">
 </div>
 
 <script>
 function openImage(file) {
-  document.getElementById("menu").style.display = "none";
-  document.getElementById("viewer").style.display = "block";
-  document.getElementById("image").src = file;
+  const menu = document.getElementById("menu");
+  const viewer = document.getElementById("viewer");
+  const image = document.getElementById("image");
+
+  image.src = file;
+  menu.hidden = true;
+  viewer.hidden = false;
+
   window.scrollTo(0, 0);
 }
 
 function goBack() {
-  document.getElementById("viewer").style.display = "none";
-  document.getElementById("menu").style.display = "grid";
-  document.getElementById("image").removeAttribute("src");
+  const menu = document.getElementById("menu");
+  const viewer = document.getElementById("viewer");
+  const image = document.getElementById("image");
+
+  viewer.hidden = true;
+  menu.hidden = false;
+  image.removeAttribute("src");
+
   window.scrollTo(0, 0);
 }
 </script>
