@@ -5,25 +5,89 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>정비1팀 작업표준 안전사항 모듈 리스트</title>
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: Arial, sans-serif;
   background: #f2f5f9;
-  padding: 15px;
+  margin: 0;
+  padding: 12px;
 }
-h2 { text-align: center; }
-button {
-  display: block;
+
+h2 {
+  text-align: center;
+  font-size: 20px;
+  margin: 15px 0 20px;
+  color: #172b4d;
+}
+
+/* 작업 버튼 3열 배치 */
+#menu {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* 버튼 디자인 */
+#menu button {
   width: 100%;
-  padding: 16px;
-  margin: 10px 0;
+  min-height: 65px;
+  padding: 8px 4px;
   background: #174a80;
   color: white;
   border: none;
   border-radius: 8px;
-  font-size: 16px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  overflow-wrap: anywhere;
 }
-#viewer { display: none; }
-#viewer img { width: 100%; }
+
+/* 버튼을 눌렀을 때 */
+#menu button:active {
+  background: #0d3055;
+}
+
+/* 이미지 화면 */
+#viewer {
+  display: none;
+  text-align: center;
+}
+
+/* 돌아가기 버튼 */
+#viewer button {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 15px;
+  background: #174a80;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+/* 이미지 크기 */
+#viewer img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: auto;
+}
+
+/* PC 화면 */
+@media (min-width: 768px) {
+  body {
+    max-width: 1000px;
+    margin: auto;
+  }
+
+  #menu button {
+    font-size: 16px;
+    min-height: 70px;
+  }
+}
 </style>
 </head>
 <body>
