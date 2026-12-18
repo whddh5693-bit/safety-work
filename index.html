@@ -2,38 +2,45 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>정비1팀 작업표준 안전사항 모듈 리스트</title>
+
 <style>
 * {
   box-sizing: border-box;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #f2f5f9;
   margin: 0;
   padding: 12px;
+  font-family: Arial, sans-serif;
+  background: #f2f5f9;
+  color: #172b4d;
 }
 
 h2 {
   text-align: center;
   font-size: 20px;
   margin: 15px 0 20px;
-  color: #172b4d;
+  line-height: 1.5;
 }
 
-/* 작업 버튼 3열 배치 */
+/* 3열 버튼 배치 */
 #menu {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   gap: 8px;
+  width: 100%;
 }
 
-/* 버튼 디자인 */
+/* 작업 버튼 */
 #menu button {
+  display: block;
   width: 100%;
+  min-width: 0;
   min-height: 65px;
+  margin: 0;
   padding: 8px 4px;
   background: #174a80;
   color: white;
@@ -41,23 +48,23 @@ h2 {
   border-radius: 8px;
   font-size: 13px;
   font-weight: bold;
+  line-height: 1.4;
   cursor: pointer;
   overflow-wrap: anywhere;
 }
 
-/* 버튼을 눌렀을 때 */
 #menu button:active {
   background: #0d3055;
 }
 
-/* 이미지 화면 */
+/* 이미지 보기 화면 */
 #viewer {
   display: none;
   text-align: center;
 }
 
-/* 돌아가기 버튼 */
 #viewer button {
+  display: block;
   width: 100%;
   padding: 14px;
   margin-bottom: 15px;
@@ -66,12 +73,13 @@ h2 {
   border: none;
   border-radius: 8px;
   font-size: 15px;
+  cursor: pointer;
 }
 
-/* 이미지 크기 */
 #viewer img {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
   margin: auto;
 }
@@ -90,11 +98,13 @@ h2 {
 }
 </style>
 </head>
+
 <body>
 
 <h2>정비1팀 작업표준 안전사항 모듈 리스트</h2>
 
 <div id="menu">
+
   <button onclick="openImage('(01)안전보호구.png')">01. 안전보호구</button>
   <button onclick="openImage('(02)ILS1.png')">02. ILS 1</button>
   <button onclick="openImage('(02)ILS2.png')">03. ILS 2</button>
@@ -128,7 +138,9 @@ h2 {
   <button onclick="openImage('(28)정비작업 시 이동2.png')">31. 정비작업 시 이동 2</button>
   <button onclick="openImage('(28)정비작업 시 이동3.png')">32. 정비작업 시 이동 3</button>
   <button onclick="openImage('(공통)작업중지권.png')">33. 작업중지권</button>
+
 </div>
+
 <div id="viewer">
   <button onclick="goBack()">← 목록으로 돌아가기</button>
   <img id="image" alt="안전작업 자료">
@@ -139,10 +151,13 @@ function openImage(file) {
   document.getElementById("menu").style.display = "none";
   document.getElementById("viewer").style.display = "block";
   document.getElementById("image").src = file;
+  window.scrollTo(0, 0);
 }
+
 function goBack() {
   document.getElementById("viewer").style.display = "none";
-  document.getElementById("menu").style.display = "block";
+  document.getElementById("menu").style.display = "grid";
+  window.scrollTo(0, 0);
 }
 </script>
 
