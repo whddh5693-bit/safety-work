@@ -3,13 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>정비1팀 작업표준 안전사항 모듈 리스트</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -26,25 +23,18 @@ h2 {
   line-height: 1.5;
 }
 
-/* 화면 전환 */
-[hidden] {
-  display: none !important;
-}
+[hidden] { display: none !important; }
 
-/* 작업 목록 3열 */
 #menu {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  width: 100%;
 }
 
-/* 작업 버튼 */
 #menu button {
   width: 100%;
   min-width: 0;
   min-height: 65px;
-  margin: 0;
   padding: 8px 4px;
   background: #174a80;
   color: white;
@@ -52,27 +42,19 @@ h2 {
   border-radius: 8px;
   font-size: 13px;
   font-weight: bold;
-  line-height: 1.4;
   cursor: pointer;
   overflow-wrap: anywhere;
 }
 
-#menu button:active {
-  background: #0d3055;
-}
+#menu button:active { background: #0d3055; }
 
-/* 이미지 보기 화면 */
-#viewer {
-  width: 100%;
-  text-align: center;
-}
+#viewer { width: 100%; }
 
-/* 돌아가기 버튼 */
 #viewer button {
   display: block;
   width: 100%;
   padding: 14px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   background: #174a80;
   color: white;
   border: none;
@@ -81,28 +63,23 @@ h2 {
   cursor: pointer;
 }
 
-/* 이미지 영역 */
 #images {
   width: 100%;
-  max-width: 100%;
   margin: 0 auto;
 }
 
-/* 이미지 크기 */
 #images img {
   display: block;
   width: 100%;
   height: auto;
-  margin: 0 0 8px 0;
+  margin-bottom: 8px;
 }
 
-/* PC 화면 */
 @media (min-width: 768px) {
   body {
     max-width: 1000px;
     margin: auto;
   }
-
   #menu button {
     font-size: 16px;
     min-height: 70px;
@@ -115,7 +92,6 @@ h2 {
 
 <h2>정비1팀 작업표준 안전사항 모듈 리스트</h2>
 
-<!-- 작업 목록 -->
 <div id="menu">
 
   <button onclick="openImages([
@@ -159,7 +135,6 @@ h2 {
 
 </div>
 
-<!-- 이미지 보기 -->
 <div id="viewer" hidden>
   <button onclick="goBack()">← 목록으로 돌아가기</button>
   <div id="images"></div>
@@ -186,7 +161,6 @@ function openImages(files) {
 
   menu.hidden = true;
   viewer.hidden = false;
-
   window.scrollTo(0, 0);
 }
 
@@ -194,7 +168,6 @@ function goBack() {
   document.getElementById("viewer").hidden = true;
   document.getElementById("menu").hidden = false;
   document.getElementById("images").innerHTML = "";
-
   window.scrollTo(0, 0);
 }
 </script>
