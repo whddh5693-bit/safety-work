@@ -79,7 +79,6 @@ h2 {
 #viewer img {
   display: block;
   width: 100%;
-  max-width: 100%;
   height: auto;
   margin: auto;
 }
@@ -157,6 +156,7 @@ function openImage(file) {
 function goBack() {
   document.getElementById("viewer").style.display = "none";
   document.getElementById("menu").style.display = "grid";
+  document.getElementById("image").removeAttribute("src");
   window.scrollTo(0, 0);
 }
 </script>
