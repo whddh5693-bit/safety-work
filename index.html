@@ -30,13 +30,15 @@ h2 {
   display: none !important;
 }
 
-/* 작업 버튼 3열 */
+/* 작업 목록 3열 */
 #menu {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
+  width: 100%;
 }
 
+/* 작업 버튼 */
 #menu button {
   width: 100%;
   min-width: 0;
@@ -48,6 +50,7 @@ h2 {
   border-radius: 8px;
   font-size: 13px;
   font-weight: bold;
+  line-height: 1.4;
   cursor: pointer;
   overflow-wrap: anywhere;
 }
@@ -61,7 +64,7 @@ h2 {
   width: 100%;
 }
 
-/* 목록으로 돌아가기 */
+/* 돌아가기 버튼 */
 #viewer button {
   display: block;
   width: 100%;
@@ -75,7 +78,7 @@ h2 {
   cursor: pointer;
 }
 
-/* 이미지 표시 영역 */
+/* 이미지 표시 */
 #images {
   width: 100%;
   margin: 0 auto;
@@ -110,44 +113,35 @@ h2 {
 
 <div id="menu">
 
-<button onclick="openImages([
-  '01-1.png',
-  '01-2.png',
-  '01-3.png'
-])">01. 안전보호구</button>
-
-  <button onclick="openImage('(02)ILS1.png')">02. ILS 1</button>
-  <button onclick="openImage('(02)ILS2.png')">03. ILS 2</button>
-  <button onclick="openImage('(03)밀폐공간.png')">04. 밀폐공간</button>
-  <button onclick="openImage('(04)안전대 부착설비.png')">05. 안전대 부착설비</button>
-  <button onclick="openImage('(05)A형 사다리.png')">06. A형 사다리</button>
-  <button onclick="openImage('(06)줄걸이 작업.png')">07. 줄걸이 작업</button>
-  <button onclick="openImage('(07)와이어로프1.png')">08. 와이어로프 1</button>
-  <button onclick="openImage('(07)와이어로프2.png')">09. 와이어로프 2</button>
-  <button onclick="openImage('(08)슬링벨트.png')">10. 슬링벨트</button>
-  <button onclick="openImage('(09)윈치.png')">11. 윈치</button>
-  <button onclick="openImage('(10)샤클.png')">12. 샤클</button>
-  <button onclick="openImage('(11)체인블럭.png')">13. 체인블럭</button>
-  <button onclick="openImage('(12)러그.png')">14. 러그</button>
-  <button onclick="openImage('(13)산소절단기.png')">15. 산소절단기</button>
-  <button onclick="openImage('(14)화기취급방법.png')">16. 화기취급방법</button>
-  <button onclick="openImage('(15)지게차.png')">17. 지게차</button>
-  <button onclick="openImage('(16)이동식 크레인.png')">18. 이동식 크레인</button>
-  <button onclick="openImage('(17)고소작업대_스카이.png')">19. 고소작업대 스카이</button>
-  <button onclick="openImage('(18)고소작업대_시저형.png')">20. 고소작업대 시저형</button>
-  <button onclick="openImage('(19)아크용접기.png')">21. 아크용접기</button>
-  <button onclick="openImage('(20)고속절단기.png')">22. 고속절단기</button>
-  <button onclick="openImage('(21)그라인더.png')">23. 그라인더</button>
-  <button onclick="openImage('(22)탁상용 연삭기.png')">24. 탁상용 연삭기</button>
-  <button onclick="openImage('(23)벨트 컨베이어.png')">25. 벨트 컨베이어</button>
-  <button onclick="openImage('(24)이동식 비계.png')">26. 이동식 비계</button>
-  <button onclick="openImage('(25)강관 비계.png')">27. 강관 비계</button>
-  <button onclick="openImage('(26)작업발판_말비계.png')">28. 작업발판 말비계</button>
-  <button onclick="openImage('(27)고열, 혹서기.png')">29. 고열·혹서기</button>
-  <button onclick="openImage('(28)정비작업 시 이동.png')">30. 정비작업 시 이동 1</button>
-  <button onclick="openImage('(28)정비작업 시 이동2.png')">31. 정비작업 시 이동 2</button>
-  <button onclick="openImage('(28)정비작업 시 이동3.png')">32. 정비작업 시 이동 3</button>
-  <button onclick="openImage('(공통)작업중지권.png')">33. 작업중지권</button>
+  <button onclick="openModule('01', 3)">01. 안전보호구</button>
+  <button onclick="openModule('02', 5)">02. ILS</button>
+  <button onclick="openModule('03', 3)">03. 밀폐공간</button>
+  <button onclick="openModule('04', 3)">04. 안전대 부착설비</button>
+  <button onclick="openModule('05', 3)">05. A형 사다리</button>
+  <button onclick="openModule('06', 3)">06. 줄걸이 작업</button>
+  <button onclick="openModule('07', 5)">07. 와이어로프</button>
+  <button onclick="openModule('08', 3)">08. 슬링벨트</button>
+  <button onclick="openModule('09', 3)">09. 윈치</button>
+  <button onclick="openModule('10', 3)">10. 샤클</button>
+  <button onclick="openModule('11', 3)">11. 체인블럭</button>
+  <button onclick="openModule('12', 3)">12. 러그</button>
+  <button onclick="openModule('13', 3)">13. 산소절단기</button>
+  <button onclick="openModule('14', 3)">14. 화기취급방법</button>
+  <button onclick="openModule('15', 3)">15. 지게차</button>
+  <button onclick="openModule('16', 3)">16. 이동식 크레인</button>
+  <button onclick="openModule('17', 3)">17. 고소작업대 스카이</button>
+  <button onclick="openModule('18', 3)">18. 고소작업대 시저형</button>
+  <button onclick="openModule('19', 3)">19. 아크용접기</button>
+  <button onclick="openModule('20', 3)">20. 고속절단기</button>
+  <button onclick="openModule('21', 3)">21. 그라인더</button>
+  <button onclick="openModule('22', 3)">22. 탁상용 연삭기</button>
+  <button onclick="openModule('23', 3)">23. 벨트 컨베이어</button>
+  <button onclick="openModule('24', 3)">24. 이동식 비계</button>
+  <button onclick="openModule('25', 3)">25. 강관 비계</button>
+  <button onclick="openModule('26', 3)">26. 작업발판 말비계</button>
+  <button onclick="openModule('27', 3)">27. 고열·혹서기</button>
+  <button onclick="openModule('28', 3)">28. 정비작업 시 이동</button>
+  <button onclick="openModule('공통', 3)">29. 작업중지권</button>
 
 </div>
 
@@ -157,25 +151,21 @@ h2 {
 </div>
 
 <script>
-function openImage(file) {
-  openImages([file]);
-}
-
-function openImages(files) {
+function openModule(number, count) {
   const menu = document.getElementById("menu");
   const viewer = document.getElementById("viewer");
   const images = document.getElementById("images");
 
   images.innerHTML = "";
 
-  files.forEach((file, index) => {
+  for (let i = 1; i <= count; i++) {
     const img = document.createElement("img");
 
-    img.src = encodeURI(file);
-    img.alt = "정비1팀 작업표준 안전사항 모듈 리스트 " + (index + 1);
+    img.src = number + "-" + i + ".png";
+    img.alt = "정비1팀 작업표준 안전사항 모듈 리스트";
 
     images.appendChild(img);
-  });
+  }
 
   menu.hidden = true;
   viewer.hidden = false;
