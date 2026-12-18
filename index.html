@@ -13,7 +13,7 @@
 
 body {
   margin: 0;
-  padding: 12px;
+  padding: 8px;
   font-family: Arial, sans-serif;
   background: #f2f5f9;
   color: #172b4d;
@@ -26,7 +26,7 @@ h2 {
   line-height: 1.5;
 }
 
-/* hidden 속성이 있는 요소는 무조건 숨김 */
+/* 화면 전환 */
 [hidden] {
   display: none !important;
 }
@@ -63,6 +63,7 @@ h2 {
 
 /* 이미지 보기 화면 */
 #viewer {
+  width: 100%;
   text-align: center;
 }
 
@@ -71,7 +72,7 @@ h2 {
   display: block;
   width: 100%;
   padding: 14px;
-  margin-bottom: 15px;
+  margin-bottom: 10px;
   background: #174a80;
   color: white;
   border: none;
@@ -80,13 +81,19 @@ h2 {
   cursor: pointer;
 }
 
-/* 이미지 */
-#viewer img {
-  display: block;
+/* 이미지 영역 */
+#images {
   width: 100%;
   max-width: 100%;
+  margin: 0 auto;
+}
+
+/* 이미지 크기 */
+#images img {
+  display: block;
+  width: 100%;
   height: auto;
-  margin: auto;
+  margin: 0 0 8px 0;
 }
 
 /* PC 화면 */
@@ -111,7 +118,12 @@ h2 {
 <!-- 작업 목록 -->
 <div id="menu">
 
-  <button onclick="openImage('(01)안전보호구.png')">01. 안전보호구</button>
+  <button onclick="openImages([
+    '01-1.png 안전보호구 제목.png',
+    '01-2.png 안전보호구 본문 상단.png',
+    '01-3.png 안전보호구 본문 하단.png'
+  ])">01. 안전보호구</button>
+
   <button onclick="openImage('(02)ILS1.png')">02. ILS 1</button>
   <button onclick="openImage('(02)ILS2.png')">03. ILS 2</button>
   <button onclick="openImage('(03)밀폐공간.png')">04. 밀폐공간</button>
@@ -150,16 +162,28 @@ h2 {
 <!-- 이미지 보기 -->
 <div id="viewer" hidden>
   <button onclick="goBack()">← 목록으로 돌아가기</button>
-  <img id="image" alt="안전작업 자료">
+  <div id="images"></div>
 </div>
 
 <script>
 function openImage(file) {
+  openImages([file]);
+}
+
+function openImages(files) {
   const menu = document.getElementById("menu");
   const viewer = document.getElementById("viewer");
-  const image = document.getElementById("image");
+  const images = document.getElementById("images");
 
-  image.src = file;
+  images.innerHTML = "";
+
+  files.forEach(file => {
+    const img = document.createElement("img");
+    img.src = file;
+    img.alt = "안전작업 자료";
+    images.appendChild(img);
+  });
+
   menu.hidden = true;
   viewer.hidden = false;
 
@@ -167,13 +191,9 @@ function openImage(file) {
 }
 
 function goBack() {
-  const menu = document.getElementById("menu");
-  const viewer = document.getElementById("viewer");
-  const image = document.getElementById("image");
-
-  viewer.hidden = true;
-  menu.hidden = false;
-  image.removeAttribute("src");
+  document.getElementById("viewer").hidden = true;
+  document.getElementById("menu").hidden = false;
+  document.getElementById("images").innerHTML = "";
 
   window.scrollTo(0, 0);
 }
